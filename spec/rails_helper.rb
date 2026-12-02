@@ -51,6 +51,10 @@ RSpec.configure do |config|
     truncate_all_data_tables
   end
 
+  config.before(:each, type: :system) do
+    driven_by :selenium, using: :headless_firefox, screen_size: [1400, 1400]
+  end
+
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
 
