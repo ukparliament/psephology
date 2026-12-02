@@ -41,7 +41,8 @@ jobs:
           bundle install --jobs 4 --retry 3
           cp config/database.github.yml config/database.yml
           bundle exec rails db:setup
-      - uses: browser-actions/setup-firefox
+      - uses: browser-actions/setup-firefox@v1
+      - run: firefox --version
       - name: Run tests
         env:
           PGPASSWORD: postgres
