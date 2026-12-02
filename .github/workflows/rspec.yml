@@ -17,7 +17,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres
-        ports: ['5432:5432']
+        ports: ["5432:5432"]
         options: >-
           --mount type=tmpfs,destination=/var/lib/postgresql/data
           --health-cmd pg_isready
@@ -25,23 +25,24 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-    - uses: actions/checkout@v7
-    - name: Set up Ruby
-    # To automatically get bug fixes and new Ruby versions for ruby/setup-ruby,
-    # change this to (see https://github.com/ruby/setup-ruby#versioning):
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby-version }}
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-    - name: Setup the Rails application
-      env:
-        RAILS_ENV: test
-      run: |
-        bundle config set deployment false
-        bundle install --jobs 4 --retry 3
-        cp config/database.github.yml config/database.yml
-        bundle exec rails db:setup
-    - name: Run tests
-      env:
-        PGPASSWORD: postgres
-      run: bundle exec rspec
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        # To automatically get bug fixes and new Ruby versions for ruby/setup-ruby,
+        # change this to (see https://github.com/ruby/setup-ruby#versioning):
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+      - name: Setup the Rails application
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle config set deployment false
+          bundle install --jobs 4 --retry 3
+          cp config/database.github.yml config/database.yml
+          bundle exec rails db:setup
+      - uses: browser-actions/setup-firefox
+      - name: Run tests
+        env:
+          PGPASSWORD: postgres
+        run: bundle exec rspec
