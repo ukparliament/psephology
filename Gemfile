@@ -8,7 +8,6 @@ gem "rails", "~> 8.1"
 
 # For controlling access
 gem 'rack-attack'
-
 gem 'cloudflare-rails'
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
@@ -33,9 +32,6 @@ gem "csv"
 gem "irb"
 gem "fiddle"
 gem "json"
-
-# Catch any errors and send them to James
-gem "rollbar"
 
 # For data migrations
 gem "after_party"
